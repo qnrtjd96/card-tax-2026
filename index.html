@@ -318,7 +318,7 @@ body.cardmode #cardWrap{display:block}
     </div>
 
     <div class="res-foot">
-      <div class="taxline">세금이 <b id="taxSave">35만 9,000원</b>쯤 줄어요</div>
+      <div class="taxline" id="taxLine">세금이 <b id="taxSave">35만 9,000원</b>쯤 줄어요</div>
       <select class="ratesel" id="rateSel" aria-label="한계세율">
         <option value="6">한계세율 6%</option>
         <option value="15" selected>한계세율 15%</option>
@@ -587,6 +587,9 @@ body.cardmode #cardWrap{display:block}
     $("taxVal").textContent = tax > 0 ? fmtManShort(tax) : "0원";
     $("taxDesc").textContent = "한계세율 " + state.rate + "%";
     $("taxSave").textContent = fmtWon(tax);
+    $("taxLine").innerHTML = tax > 0
+      ? '세금이 <b>' + fmtWon(tax) + '</b>쯤 줄어요'
+      : '아직 줄어드는 세금이 없어요';
 
     var thPct = r.threshold > 0 ? Math.min(100, pct(r.used / r.threshold)) : 0;
     $("barThTxt").textContent = r.threshold > 0 ? pct(r.used / r.threshold) + "%" : "-";

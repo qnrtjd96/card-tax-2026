@@ -899,6 +899,8 @@ body.cardmode #cardWrap{display:block}
   // 테스트용 노출
   window.__calc = compute;
   window.__state = state;
+  window.__drawCard = drawCard;
+  window.__renderCard = function(){ render(); };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

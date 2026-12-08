@@ -790,7 +790,7 @@ body.cardmode #cardWrap{display:block}
       var y = 906 + i * 50;
       ctx.fillStyle = "#8794a8"; ctx.font = "800 22px " + FONT;
       ctx.fillText(row[0], 116, y + 20);
-      var bx = 246, bwid = 560;
+      var bx = 236, bwid = 500;
       ctx.fillStyle = "#eef2f8";
       roundRect(ctx, bx, y + 2, bwid, 26, 13); ctx.fill();
       ctx.fillStyle = row[2];
@@ -798,7 +798,7 @@ body.cardmode #cardWrap{display:block}
       roundRect(ctx, bx, y + 2, w, 26, 13); ctx.fill();
       ctx.fillStyle = "#0d1526"; ctx.font = "900 24px " + FONT;
       ctx.textAlign = "right";
-      ctx.fillText(fmtManShort(row[1]) + "원", 1004, y + 22);
+      ctx.fillText(fmtManShort(row[1]) + "원", 964, y + 22);
       ctx.textAlign = "left";
     });
 

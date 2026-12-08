@@ -514,7 +514,7 @@ body.cardmode #cardWrap{display:block}
     if (sal <= 136800000) return 24;
     return 35;
   }
-  function taxSaving(ded, ratePct){ return ded * (ratePct/100) * 1.1; }
+  function taxSaving(ded, ratePct){ return Math.round(ded * (ratePct/100) * 1.1 / 1000) * 1000; }
 
   /* ---------- 상태 ---------- */
   var state = { sal:5000, cr:1500, ck:600, kids:0, mk:0, cu:0, ex:100, rate:15 };
@@ -812,12 +812,14 @@ body.cardmode #cardWrap{display:block}
     ctx.fillStyle = "rgba(255,255,255,.16)";
     ctx.fillRect(76, 1168, 928, 2);
     ctx.fillStyle = "rgba(255,255,255,.58)"; ctx.font = "700 24px " + FONT;
-    ctx.fillText("2026년 귀속 기준 · 국세청 연말정산 안내", 76, 1218);
-    var url = "qnrtjd96.github.io/card-tax-2026";
-    var us = fitFont(ctx, url, 500, 30, "900");
+    var leftFoot = "2026년 귀속 · 국세청 안내";
+    ctx.fillText(leftFoot, 76, 1218);
+    var lfw = ctx.measureText(leftFoot).width;
+    var url2 = "qnrtjd96.github.io/card-tax-2026";
+    var us = fitFont(ctx, url2, Math.max(180, 928 - lfw - 48), 30, "900");
     ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.font = "900 " + us + "px " + FONT;
     ctx.textAlign = "right";
-    ctx.fillText(url, 1004, 1218);
+    ctx.fillText(url2, 1004, 1218);
     ctx.textAlign = "left";
     ctx.fillStyle = "rgba(255,255,255,.40)"; ctx.font = "800 24px " + FONT;
     ctx.fillText("AI 10만원 실험실 · 실험 2호", 76, 1282);

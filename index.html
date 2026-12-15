@@ -202,6 +202,18 @@ table.bd td small{display:block;font-size:10.5px;font-weight:700;color:var(--ink
 .brandmark{margin-top:18px;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:var(--ink3)}
 .brandmark .pill{background:#eaf0fa;border-radius:999px;padding:3px 9px;color:var(--ink2)}
 
+/* 쿠팡 파트너스(제휴) */
+.pt-note{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--ink2);letter-spacing:-.01em}
+.pt-disc{margin:0 0 11px;font-size:11.5px;line-height:1.55;color:var(--ink2);background:#f6f8fc;border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.pt-sub{margin:0 0 12px;font-size:12.5px;color:var(--ink3);line-height:1.6;letter-spacing:-.01em}
+.pt-list{display:grid;gap:9px}
+.pt-list a{display:block;text-decoration:none;color:inherit;border:1.5px solid var(--line);border-radius:16px;background:#fbfcff;padding:14px 15px;transition:.15s}
+.pt-list a:hover{border-color:#c9d2e6;background:#fff;box-shadow:var(--shadow-s)}
+.pt-list .k{font-size:11px;font-weight:850;letter-spacing:.02em;color:var(--brand)}
+.pt-list .n{font-size:15px;font-weight:850;letter-spacing:-.02em;margin-top:3px;color:var(--ink)}
+.pt-list .d{font-size:12px;color:var(--ink2);margin-top:3px;line-height:1.5}
+.pt-list .go{font-size:12px;font-weight:850;color:var(--brand);margin-top:8px}
+
 /* toast */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#0d1526;color:#fff;font-size:13px;font-weight:800;
   padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:50;box-shadow:0 18px 40px -20px rgba(0,0,0,.7)}
@@ -236,6 +248,7 @@ body.cardmode #cardWrap{display:block}
       <span class="stat green">체크 <b>30%</b> vs 신용 <b>15%</b></span>
       <span class="stat">기본 한도 <b>300만</b>~<b>400만</b></span>
     </div>
+    <p class="pt-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </header>
 
   <!-- 1. 입력 -->
@@ -391,6 +404,30 @@ body.cardmode #cardWrap{display:block}
       <button class="btn ghost" id="copyBtn">링크 복사</button>
     </div>
     <div style="margin-top:10px;font-size:11.5px;color:var(--ink3)">결과가 담긴 주소도 함께 복사돼요. 단톡방에 붙이면 상대도 같은 숫자로 열립니다.</div>
+  </section>
+
+  <!-- 5. 쿠팡 파트너스 -->
+  <section class="card pad" id="aff">
+    <div class="sec-head">
+      <div class="sec-title"><span class="num">5</span>12월 결제, 조금 더 아끼려면</div>
+      <div class="sec-title" style="font-weight:800">쿠팡 파트너스</div>
+    </div>
+    <p class="pt-sub">공제 문턱·한도를 계산했다면, 내년 연말정산을 미리 준비해 두는 쪽도 같이 보세요. 아래 두 링크는 쿠팡 파트너스 제휴 링크입니다.</p>
+    <div class="pt-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>
+    <div class="pt-list">
+      <a href="https://link.coupang.com/a/juIWpSrl7Y" target="_blank" rel="noopener noreferrer">
+        <div class="k">쿠팡 추천 · 연말정산</div>
+        <div class="n">연말정산·절세 관련 인기 상품</div>
+        <div class="d">연말정산 안내서와 절세·재테크 도서를 한 화면에 모아 봤어요</div>
+        <div class="go">쿠팡에서 보기 →</div>
+      </a>
+      <a href="https://link.coupang.com/a/jsTkynQm28" target="_blank" rel="noopener noreferrer">
+        <div class="k">쿠팡 추천 · 재테크</div>
+        <div class="n">재테크 인기 상품 모아보기</div>
+        <div class="d">적금·투자·가계부 관련 베스트셀러와 인기 상품을 한 화면에</div>
+        <div class="go">쿠팡에서 보기 →</div>
+      </a>
+    </div>
   </section>
 
   <section>

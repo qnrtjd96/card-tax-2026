@@ -4,6 +4,10 @@
 
 - 라이브: <https://qnrtjd96.github.io/card-tax-2026/>
 - 1호(자매 도구): [2027 연차·황금연휴 계산기](https://qnrtjd96.github.io/yeonyu-2027/)
+- 3호(자매 도구): [2027 연봉 실수령액 계산기](https://qnrtjd96.github.io/salary-2027/)
+- 4호(자매 도구): [2027 연차수당·퇴직금 계산기](https://qnrtjd96.github.io/leave-pay-2027/)
+- 검은망고: <https://www.mangomarket.ai.kr/service/card-tax-2026>
+- 드림보트: <https://dreamboat.kr/u/ai10k_lab/p/2026-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EC%B9%B4%EB%93%9C-%EC%86%8C%EB%93%9D%EA%B3%B5%EC%A0%9C-%EA%B3%84%EC%82%B0%EA%B8%B0>
 
 ## 무엇을 계산하나
 

@@ -8,6 +8,7 @@
 - 4호(자매 도구): [2027 연차수당·퇴직금 계산기](https://qnrtjd96.github.io/leave-pay-2027/)
 - 검은망고: <https://www.mangomarket.ai.kr/service/card-tax-2026>
 - 드림보트: <https://dreamboat.kr/u/ai10k_lab/p/2026-%EC%97%B0%EB%A7%90%EC%A0%95%EC%82%B0-%EC%B9%B4%EB%93%9C-%EC%86%8C%EB%93%9D%EA%B3%B5%EC%A0%9C-%EA%B3%84%EC%82%B0%EA%B8%B0>
+- 자체 유료 자료(크몽): [2026 연말정산 카드 소득공제 엑셀 (자동계산) — 5,000원](https://kmong.com/gig/944574) (결과 카드·하단 CTA에서 연결)
 
 ## 무엇을 계산하나
 

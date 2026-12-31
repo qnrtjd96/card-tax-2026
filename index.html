@@ -159,6 +159,10 @@ details.more .note{font-size:11.5px;color:var(--ink3);margin:8px 0 12px;line-hei
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23ffffff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 8px center}
 .ratesel option{color:#0d1526}
+.raterec{margin-top:10px;font-size:11.5px;line-height:1.55;letter-spacing:-.01em;color:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.raterec b{color:#fff;font-weight:850}
+.raterec .apply{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.raterec .apply:active{transform:scale(.97)}
 
 /* breakdown */
 table.bd{width:100%;border-collapse:collapse;font-size:13px}
@@ -382,8 +386,10 @@ body.cardmode #cardWrap{display:block}
         <option value="15" selected>한계세율 15%</option>
         <option value="24">한계세율 24%</option>
         <option value="35">한계세율 35%</option>
+        <option value="38">한계세율 38%</option>
       </select>
     </div>
+    <div class="raterec" id="rateRec" aria-live="polite"></div>
 
     <a class="kmong-cta" href="https://kmong.com/self-marketing/944574/BQpgAXk1vJ" target="_blank" rel="noopener noreferrer">
       <span class="k-top">자체 제작 자료 · 크몽 5,000원</span>
@@ -534,7 +540,7 @@ body.cardmode #cardWrap{display:block}
     <b style="display:block;margin-top:12px">계산의 한계</b>
     <ul>
       <li>총급여는 비과세 소득을 제외한 근로소득 기준입니다. 배우자·부양가족 카드 합산, 회사별 취업규칙, 국외 사용분 제외 등은 반영하지 않습니다.</li>
-      <li>한계세율은 총급여로 추정한 값이에요. 정확한 절세액은 회사 연말정산·홈택스 결과로 확정됩니다. 세무 자문이 아닙니다.</li>
+      <li>한계세율은 입력한 총급여로 추정한 <b>추천값</b>을 기본으로 채워요(본인 1인 기준: 근로소득공제 + 국민연금 4.5% + 건강보험·장기요양 4.004% + 고용보험 0.9% + 기본공제 150만원을 빼 과세표준을 어림). 부양가족이 있으면 공제가 커져 실제 구간이 한 단계 낮을 수 있고, 직접 바꿀 수도 있어요. 정확한 절세액은 회사 연말정산·홈택스 결과로 확정됩니다. 세무 자문이 아닙니다.</li>
     </ul>
     <div class="brandmark"><span class="pill">AI 10만원 실험실</span> 실험 2호 · 운영비 0원 · 배너 광고 없음</div>
     <div class="brandmark" style="margin-top:6px">이 페이지에는 쿠팡 파트너스 등 제휴 링크가 포함될 수 있으며, 링크를 통한 구매 시 수수료를 받을 수 있습니다. 계산 결과에는 영향을 주지 않습니다.</div>
@@ -632,16 +638,33 @@ body.cardmode #cardWrap{display:block}
     };
   }
 
+  // 총급여 → 예상 과세표준(본인 1인 기준) → 한계세율 추천
+  function laborDeduction(sal){
+    var d;
+    if (sal <= 5000000) d = sal * 0.7;
+    else if (sal <= 15000000) d = 3500000 + (sal - 5000000) * 0.4;
+    else if (sal <= 45000000) d = 7500000 + (sal - 15000000) * 0.15;
+    else if (sal <= 100000000) d = 12000000 + (sal - 45000000) * 0.05;
+    else d = 14750000 + (sal - 100000000) * 0.02;
+    return Math.min(d, 20000000);
+  }
+  function estTaxable(sal){
+    var np = 0.045 * Math.min(sal, 76440000);          // 국민연금 4.5% (상한 근사)
+    var ins = sal * (0.03545 + 0.00459 + 0.009);        // 건강보험 + 장기요양 + 고용보험
+    return Math.max(0, sal - laborDeduction(sal) - np - ins - 1500000);
+  }
   function marginalRate(sal){
-    if (sal <= 38500000) return 6;
-    if (sal <= 87400000) return 15;
-    if (sal <= 136800000) return 24;
-    return 35;
+    var t = estTaxable(sal);
+    if (t <= 14000000) return 6;
+    if (t <= 50000000) return 15;
+    if (t <= 88000000) return 24;
+    if (t <= 150000000) return 35;
+    return 38;
   }
   function taxSaving(ded, ratePct){ return Math.round(ded * (ratePct/100) * 1.1 / 1000) * 1000; }
 
   /* ---------- 상태 ---------- */
-  var state = { sal:5000, cr:1500, ck:600, kids:0, mk:0, cu:0, ex:100, rate:15 };
+  var state = { sal:5000, cr:1500, ck:600, kids:0, mk:0, cu:0, ex:100, rate:15, rateManual:false };
 
   function opt(){ return { salary: state.sal*10000, credit: state.cr*10000, debit: state.ck*10000, market: state.mk*10000, culture: state.cu*10000, kids: state.kids }; }
   function calcFor(extra, mode){
@@ -662,7 +685,8 @@ body.cardmode #cardWrap{display:block}
     state.cu = num("cu", state.cu);
     state.ex = num("ex", state.ex);
     var kids = p.get("kids"); state.kids = (kids === "1" || kids === "2") ? Number(kids) : 0;
-    var r = p.get("r"); if (r && ["6","15","24","35"].indexOf(r) >= 0) state.rate = Number(r);
+    var r = p.get("r"); if (r && ["6","15","24","35","38"].indexOf(r) >= 0) { state.rate = Number(r); state.rateManual = true; }
+    if (!state.rateManual) state.rate = state.sal > 0 ? marginalRate(state.sal * 10000) : 15;
   }
   function paramUrl(){
     return location.origin + location.pathname + "?sal=" + state.sal + "&cr=" + state.cr + "&ck=" + state.ck
@@ -687,6 +711,11 @@ body.cardmode #cardWrap{display:block}
   function render(){
     var r = calcFor(0, null);
     var tax = taxSaving(r.total, state.rate);
+    var rec = state.sal > 0 ? marginalRate(state.sal * 10000) : null;
+    Array.prototype.forEach.call($("rateSel").options, function(op){
+      op.textContent = "한계세율 " + op.value + "%" + (rec === Number(op.value) ? " · 추천" : "");
+    });
+    $("rateSel").value = String(state.rate);
 
     var big = fmtBig(r.total);
     $("dedBig").textContent = big[0];
@@ -709,11 +738,19 @@ body.cardmode #cardWrap{display:block}
     $("limitDesc").textContent = "기본 한도 " + fmtManShort(r.basicLimit) + "원";
 
     $("taxVal").textContent = tax > 0 ? fmtManShort(tax) : "0원";
-    $("taxDesc").textContent = "한계세율 " + state.rate + "%";
-    $("taxSave").textContent = fmtWon(tax);
+    $("taxDesc").textContent = "한계세율 " + state.rate + "%" + (rec === state.rate ? " · 추천" : "");
     $("taxLine").innerHTML = tax > 0
       ? '세금이 <b>' + fmtWon(tax) + '</b>쯤 줄어요'
       : '아직 줄어드는 세금이 없어요';
+
+    var rrec = $("rateRec");
+    if (rec === null) {
+      rrec.innerHTML = "<span>총급여를 입력하면 총급여 구간에 맞는 예상 한계세율을 추천해 드려요.</span>";
+    } else if (rec === state.rate) {
+      rrec.innerHTML = "<span>총급여 <b>" + fmtManShort(r.salary) + "원</b> 기준 추천 한계세율 <b>" + rec + "%</b> · 혼자 기준 추정</span>";
+    } else {
+      rrec.innerHTML = "<span>총급여 <b>" + fmtManShort(r.salary) + "원</b> 기준 추천은 <b>" + rec + "%</b>예요 (지금 " + state.rate + "% 선택)</span><button type='button' class='apply' id='rateApply'>" + rec + "%로 맞추기</button>";
+    }
 
     var thPct = r.threshold > 0 ? Math.min(100, pct(r.used / r.threshold)) : 0;
     $("barThTxt").textContent = r.threshold > 0 ? pct(r.used / r.threshold) + "%" : "-";
@@ -968,7 +1005,10 @@ body.cardmode #cardWrap{display:block}
       state[key] = d ? Number(d) : 0;
       el.value = comma(state[key]);
       document.querySelectorAll("#salPresets button, #exPresets button").forEach(function(b){ b.classList.remove("on"); });
-      if (key === "sal") document.querySelectorAll("#salPresets button").forEach(function(b){ b.classList.toggle("on", Number(b.dataset.v) === state.sal); });
+      if (key === "sal") {
+        document.querySelectorAll("#salPresets button").forEach(function(b){ b.classList.toggle("on", Number(b.dataset.v) === state.sal); });
+        if (!state.rateManual) state.rate = state.sal > 0 ? marginalRate(state.sal * 10000) : 15;
+      }
       if (key === "ex") document.querySelectorAll("#exPresets button").forEach(function(b){ b.classList.toggle("on", Number(b.dataset.v) === state.ex); });
       render();
     });
@@ -982,7 +1022,9 @@ body.cardmode #cardWrap{display:block}
 
     $("salPresets").addEventListener("click", function(e){
       var b = e.target.closest("button"); if (!b) return;
-      state.sal = Number(b.dataset.v); setInputs(); render();
+      state.sal = Number(b.dataset.v);
+      if (!state.rateManual) state.rate = marginalRate(state.sal * 10000);
+      setInputs(); render();
     });
     $("exPresets").addEventListener("click", function(e){
       var b = e.target.closest("button"); if (!b) return;
@@ -991,7 +1033,17 @@ body.cardmode #cardWrap{display:block}
     document.querySelectorAll('input[name="kids"]').forEach(function(el){
       el.addEventListener("change", function(){ state.kids = Number(el.value); render(); });
     });
-    $("rateSel").addEventListener("change", function(){ state.rate = Number($("rateSel").value); render(); });
+    $("rateSel").addEventListener("change", function(){
+      state.rate = Number($("rateSel").value);
+      state.rateManual = state.rate !== (state.sal > 0 ? marginalRate(state.sal * 10000) : 15);
+      render();
+    });
+    $("rateRec").addEventListener("click", function(e){
+      if (!e.target.closest(".apply")) return;
+      state.rate = marginalRate(state.sal * 10000);
+      state.rateManual = false;
+      setInputs(); render();
+    });
 
     $("dlBtn").addEventListener("click", function(){
       var a = document.createElement("a");
@@ -1029,6 +1081,8 @@ body.cardmode #cardWrap{display:block}
   window.__calc = compute;
   window.__state = state;
   window.__drawCard = drawCard;
+  window.__marginalRate = marginalRate;
+  window.__estTaxable = estTaxable;
   window.__renderCard = function(){ render(); };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

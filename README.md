@@ -3,6 +3,7 @@
 2026년 귀속 연말정산의 **신용카드 등 사용금액 소득공제**를 3초에 계산하는 단일 HTML 웹앱입니다.
 
 - 라이브: <https://qnrtjd96.github.io/card-tax-2026/>
+- **2026 연말정산 공제 체크리스트(무료, 2026-12-31 추가)**: <https://qnrtjd96.github.io/card-tax-2026/checklist.html> — 소득공제 6·세액공제 8, 총급여 입력 시 해당 없는 항목 표시, 체크 상태 localStorage 저장, 인쇄·PDF 저장, FAQ 구조화 데이터(FAQPage)
 - 1호(자매 도구): [2027 연차·황금연휴 계산기](https://qnrtjd96.github.io/yeonyu-2027/)
 - 3호(자매 도구): [2027 연봉 실수령액 계산기](https://qnrtjd96.github.io/salary-2027/)
 - 4호(자매 도구): [2027 연차수당·퇴직금 계산기](https://qnrtjd96.github.io/leave-pay-2027/)
@@ -36,6 +37,7 @@
 ## 구조
 
 - `index.html` — 전체 앱(HTML/CSS/JS 단일 파일, 외부 요청 없음)
+- `checklist.html` — 연말정산 공제 14가지 인터랙티브 체크리스트(단일 파일, 외부 요청 없음 · `?sal=7000` 총급여 프리필)
 - 쿼리 파라미터로 상태 공유: `?sal=5000&cr=1500&ck=600&kids=0&mk=0&cu=0&ex=100&r=15`
 - `?card=1` — 공유 카드 캔버스만 크게 보기(검증·이미지 추출용)
 
